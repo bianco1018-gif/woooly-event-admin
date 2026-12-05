@@ -8,7 +8,9 @@
     "venue": "桜井公民館",
     "address": "愛知県安城市桜井町大役田１－１",
     "note": "",
-    "url": "https://www.city.anjo.aichi.jp/event/happyharowin/2026sakuraikouharowin.html"
+    "url": "https://www.city.anjo.aichi.jp/event/happyharowin/2026sakuraikouharowin.html",
+    "flyer": "",
+    "flyerAlt": ""
   },
   {
     "id": "20261114-01",
@@ -19,7 +21,9 @@
     "venue": "明祥プラザ",
     "address": "愛知県安城市和泉町大下38-1",
     "note": "",
-    "url": "https://www.city.anjo.aichi.jp/shisei/shisetsu/kyoikushisetsu/meisho-matsuri.html"
+    "url": "https://www.city.anjo.aichi.jp/shisei/shisetsu/kyoikushisetsu/meisho-matsuri.html",
+    "flyer": "",
+    "flyerAlt": ""
   },
   {
     "id": "20261121-01",
@@ -30,7 +34,9 @@
     "venue": "Cafeあすなろ",
     "address": "愛知県岡崎市伊賀町３丁目１",
     "note": "",
-    "url": ""
+    "url": "",
+    "flyer": "",
+    "flyerAlt": ""
   },
   {
     "id": "20261202-01",
@@ -41,6 +47,19 @@
     "venue": "アンディ安城",
     "address": "愛知県安城市住吉町３丁目５‐２８",
     "note": "クリスマス商品を取り扱っています。",
+    "url": "",
+    "flyer": "",
+    "flyerAlt": ""
+  },
+  {
+    "id": "20261205-01",
+    "name": "フライヤーテスト",
+    "date": "2026-12-05",
+    "start": "21:00",
+    "end": "21:30",
+    "venue": "某所",
+    "address": "某所",
+    "note": "フライヤー画像のテストです。",
     "url": ""
   },
   {
@@ -54,6 +73,6 @@
     "note": "ウーリー安城利用者様向けのイベントです。",
     "url": "https://www.instagram.com/wooolyanjo/",
     "flyer": "images/flyers/woooly-anjo-flyer.png",
-"flyerAlt": "ウーリー安城クリスマス会のフライヤー"
+    "flyerAlt": "ウーリー安城クリスマス会のフライヤー"
   }
 ]
