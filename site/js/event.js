@@ -431,3 +431,175 @@
   loadEvents();
 
 })();
+
+
+/* =========================================
+   フライヤー拡大表示モーダル
+   ========================================= */
+
+(function () {
+    "use strict";
+
+    const modal = document.createElement("dialog");
+
+    modal.id = "flyer-modal";
+    modal.className = "flyer-modal";
+    modal.setAttribute("aria-labelledby", "flyer-modal-title");
+
+    modal.innerHTML = `
+        <div class="flyer-modal-content">
+
+            <div class="flyer-modal-header">
+
+                <h2 id="flyer-modal-title">
+                    フライヤー
+                </h2>
+
+                <button
+                    type="button"
+                    class="flyer-modal-close"
+                    aria-label="閉じる">
+                    &times;
+                </button>
+
+            </div>
+
+            <div class="flyer-modal-body">
+
+                <img
+                    id="flyer-modal-image"
+                    alt="">
+
+            </div>
+
+            <div class="flyer-modal-footer">
+
+                <button
+                    type="button"
+                    class="flyer-modal-back">
+                    ← イベント情報へ戻る
+                </button>
+
+            </div>
+
+        </div>
+    `;
+
+    document.body.appendChild(modal);
+
+    const modalImage =
+        modal.querySelector("#flyer-modal-image");
+
+    const closeButton =
+        modal.querySelector(".flyer-modal-close");
+
+    const backButton =
+        modal.querySelector(".flyer-modal-back");
+
+    let previousFocus = null;
+    let previousOverflow = "";
+    let previousScroll = 0;
+
+
+    /* モーダルを開く */
+
+    function openFlyer(link) {
+
+        if (modal.open) return;
+
+        const image = link.querySelector("img");
+
+        if (!image) return;
+
+        previousFocus = link;
+        previousScroll = window.scrollY;
+        previousOverflow = document.body.style.overflow;
+
+        modalImage.src = link.href;
+        modalImage.alt = image.alt;
+
+        modal.showModal();
+
+        document.body.style.overflow = "hidden";
+
+        closeButton.focus({
+            preventScroll: true
+        });
+
+    }
+
+
+    /* モーダルを閉じる */
+
+    function closeFlyer() {
+
+        if (modal.open) {
+            modal.close();
+        }
+
+    }
+
+
+    /* フライヤー画像のクリック */
+
+    document.addEventListener("click", function (event) {
+
+        const link = event.target.closest(
+            ".event-flyer-link"
+        );
+
+        if (!link) return;
+
+        event.preventDefault();
+
+        openFlyer(link);
+
+    });
+
+
+    /* 閉じるボタン */
+
+    closeButton.addEventListener(
+        "click",
+        closeFlyer
+    );
+
+    backButton.addEventListener(
+        "click",
+        closeFlyer
+    );
+
+
+    /* 背景をクリックして閉じる */
+
+    modal.addEventListener("click", function (event) {
+
+        if (event.target === modal) {
+            closeFlyer();
+        }
+
+    });
+
+
+    /* 閉じた後の復元 */
+
+    modal.addEventListener("close", function () {
+
+        document.body.style.overflow =
+            previousOverflow;
+
+        modalImage.removeAttribute("src");
+
+        if (previousFocus && previousFocus.isConnected) {
+
+            previousFocus.focus({
+                preventScroll: true
+            });
+
+        }
+
+        window.scrollTo(0, previousScroll);
+
+    });
+
+})();
