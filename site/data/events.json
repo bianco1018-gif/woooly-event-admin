@@ -63,5 +63,16 @@
     "url": "https://www.instagram.com/wooolyanjo/",
     "flyer": "images/flyers/woooly-anjo-flyer.png",
     "flyerAlt": "ウーリー安城クリスマス会のフライヤー"
+  },
+  {
+    "id": "20270131-01",
+    "name": "カラフルフェス",
+    "date": "2027-01-31",
+    "start": "11:00",
+    "end": "16:00",
+    "venue": "ららぽーと安城",
+    "address": "愛知県安城市大東町９ー３０",
+    "note": "現在オフィシャルの発表がないため暫定の情報です。\n情報公開は１月中旬頃。",
+    "url": ""
   }
 ]
